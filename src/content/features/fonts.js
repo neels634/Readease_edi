@@ -25,7 +25,7 @@ export function ensureFont(key) {
   )
     .then(() => true)
     .catch((err) => {
-      console.warn('[READFLOW] font load failed', key, err);
+      console.warn('[ReadEase] font load failed', key, err);
       loaded.delete(key);
       return false;
     });

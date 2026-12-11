@@ -16,6 +16,6 @@ export async function sendToActiveTab(type, payload = {}) {
     const res = await chrome.tabs.sendMessage(tab.id, { type, ...payload });
     return res ?? { ok: true };
   } catch (err) {
-    return { ok: false, error: 'READFLOW cannot run on this page (browser pages and the Web Store are protected). Reload the tab if you just installed the extension.' };
+    return { ok: false, error: 'ReadEase cannot run on this page (browser pages and the Web Store are protected). Reload the tab if you just installed the extension.' };
   }
 }

@@ -12,9 +12,9 @@ export function GeneralSection() {
   const [enabled, setEnabled] = useSetting('enabled');
   return (
     <>
-      <SectionTitle title="General" description="Turn READFLOW on, pick the profiles that help you, and set the reading tools every profile can use." />
+      <SectionTitle title="General" description="Turn ReadEase on, pick the profiles that help you, and set the reading tools every profile can use." />
       <Card className="mb-5">
-        <Row label="READFLOW is on" description="Master switch for every page. Shortcut: Alt + Shift + R." labelId="master">
+        <Row label="ReadEase is on" description="Master switch for every page. Shortcut: Alt + Shift + R." labelId="master">
           <Switch checked={enabled} onChange={setEnabled} labelledBy="master" />
         </Row>
       </Card>
@@ -78,7 +78,7 @@ export function SpeechSection() {
   }, []);
   const test = () => {
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance('This is how READFLOW will read to you. Each sentence is highlighted as it is spoken.');
+    const u = new SpeechSynthesisUtterance('This is how ReadEase will read to you. Each sentence is highlighted as it is spoken.');
     const v = voices.find((x) => x.voiceURI === voice);
     if (v) u.voice = v;
     Object.assign(u, { rate: speech.rate, pitch: speech.pitch, volume: speech.volume });
@@ -134,7 +134,7 @@ export function AiSection() {
   };
   return (
     <>
-      <SectionTitle title="AI Assistant" description="Select text on any page and press Ask READFLOW to explain, simplify, summarise, translate, visualise and more. Answers adapt to your active profiles." />
+      <SectionTitle title="AI Assistant" description="Select text on any page and press Ask ReadEase to explain, simplify, summarise, translate, visualise and more. Answers adapt to your active profiles." />
       <div className="grid gap-5 xl:grid-cols-2">
         <Card>
           <BSwitch path="ai.enabled" label="AI assistant" />
@@ -142,13 +142,13 @@ export function AiSection() {
           <BSegmented path="ai.responseLength" label="Answer length" options={[['auto', 'Fit my profile'], ['short', 'Short'], ['detailed', 'Detailed']]} />
           <BSwitch path="ai.includePageTitle" label="Include the page title for context" />
           <BSwitch path="ai.keepHistory" label="Allow follow-up questions" description="Keeps the conversation in memory until you close the panel. Never saved." />
-          <Row label="Consent to send selected text" description={consent ? 'Granted. READFLOW sends only text you select, only when you ask.' : 'Not granted. You will be asked before anything is sent.'} labelId="consent">
+          <Row label="Consent to send selected text" description={consent ? 'Granted. ReadEase sends only text you select, only when you ask.' : 'Not granted. You will be asked before anything is sent.'} labelId="consent">
             <Switch checked={consent} onChange={setConsent} labelledBy="consent" />
           </Row>
         </Card>
         <Card>
           <h3 className="font-bold mb-1">AI server</h3>
-          <p className="text-muted text-[0.88rem] mb-3">READFLOW never holds an AI key. It talks to a READFLOW server (yours or your organisation's) that keeps the key and calls the AI provider.</p>
+          <p className="text-muted text-[0.88rem] mb-3">ReadEase never holds an AI key. It talks to a ReadEase server (yours or your organisation's) that keeps the key and calls the AI provider.</p>
           <label htmlFor="ai-url" className="font-semibold block mb-1">Server address</label>
           <div className="flex gap-2">
             <input id="ai-url" className="flex-1 bg-surface border border-line rounded-[10px] px-3 py-2" value={draft} onChange={(e) => setDraft(e.target.value)} spellCheck={false} />
@@ -168,7 +168,7 @@ export function AppearanceSection() {
   const [accent, setAccent] = useSetting('appearance.accent');
   return (
     <>
-      <SectionTitle title="Appearance" description="How READFLOW's own screens look: popup, settings, side panel and the in-page tools." />
+      <SectionTitle title="Appearance" description="How ReadEase's own screens look: popup, settings, side panel and the in-page tools." />
       <Card className="max-w-3xl">
         <BSegmented path="appearance.theme" label="Theme" options={[['system', 'System'], ['light', 'Light'], ['dark', 'Dark'], ['sepia', 'Sepia']]} />
         <div className="py-3 border-b border-line">
@@ -200,7 +200,7 @@ export function ShortcutsSection() {
   ];
   return (
     <>
-      <SectionTitle title="Keyboard Shortcuts" description="Every READFLOW tool can be used without a mouse." />
+      <SectionTitle title="Keyboard Shortcuts" description="Every ReadEase tool can be used without a mouse." />
       <div className="grid gap-5 xl:grid-cols-2">
         <Card>
           <h3 className="font-bold mb-2">Browser shortcuts</h3>
@@ -244,7 +244,7 @@ export function PrivacySection() {
     const blob = new Blob([JSON.stringify(settings, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'readflow-settings.json';
+    a.download = 'readease-settings.json';
     a.click();
     URL.revokeObjectURL(a.href);
   };
@@ -254,20 +254,20 @@ export function PrivacySection() {
       await replace(migrate(parsed));
       setMsg({ tone: 'ok', text: 'Settings imported.' });
     } catch {
-      setMsg({ tone: 'error', text: 'That file is not a READFLOW settings file.' });
+      setMsg({ tone: 'error', text: 'That file is not a ReadEase settings file.' });
     }
   };
   return (
     <>
-      <SectionTitle title="Privacy & Security" description="READFLOW is private by design. Your preferences stay in your browser; page content is only processed on your device unless you ask the AI assistant for help." />
+      <SectionTitle title="Privacy & Security" description="ReadEase is private by design. Your preferences stay in your browser; page content is only processed on your device unless you ask the AI assistant for help." />
       <div className="grid gap-5 xl:grid-cols-2">
         <Card>
-          <h3 className="font-bold mb-2">What READFLOW does with your data</h3>
+          <h3 className="font-bold mb-2">What ReadEase does with your data</h3>
           <ul className="list-disc pl-5 text-[0.92rem] space-y-1.5 leading-relaxed">
             <li>No browsing history, no analytics, no tracking.</li>
             <li>Settings are stored only in this browser (<code>chrome.storage</code>).</li>
             <li>AI requests contain only the text you selected (and the page title if enabled), and only after you press an action.</li>
-            <li>The AI key lives on the READFLOW server, never in the extension.</li>
+            <li>The AI key lives on the ReadEase server, never in the extension.</li>
             <li>Selected text is never stored, except notes you save yourself.</li>
           </ul>
           <Row label="AI consent" description={consent ? 'Granted' : 'Not granted'} labelId="pc">
@@ -278,7 +278,7 @@ export function PrivacySection() {
             <Button size="sm" variant="danger" disabled={!notes} onClick={async () => { await chrome.storage.local.remove(STORAGE_KEYS.notes); setNotes(0); }}>Delete all notes</Button></div>
         </Card>
         <Card>
-          <h3 className="font-bold mb-2">Sites where READFLOW stays off</h3>
+          <h3 className="font-bold mb-2">Sites where ReadEase stays off</h3>
           <div className="flex gap-2">
             <label htmlFor="ex-site" className="sr-only">Website address</label>
             <input id="ex-site" placeholder="example.com" className="flex-1 bg-surface border border-line rounded-[10px] px-3 py-2" value={site} onChange={(e) => setSite(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addSite()} />
@@ -294,7 +294,7 @@ export function PrivacySection() {
             <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] border border-line bg-surface hover:bg-surface-2 font-semibold text-[0.92rem] cursor-pointer has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent">
               Import settings<input type="file" accept="application/json" className="sr-only" onChange={(e) => e.target.files[0] && importSettings(e.target.files[0])} />
             </label>
-            <Button variant="danger" onClick={async () => { if (confirm('Delete all READFLOW data (settings, notes, consent) from this browser?')) { await clearAllData(); location.reload(); } }}>Clear all data</Button>
+            <Button variant="danger" onClick={async () => { if (confirm('Delete all ReadEase data (settings, notes, consent) from this browser?')) { await clearAllData(); location.reload(); } }}>Clear all data</Button>
           </div>
           {msg && <div className="mt-3" role="status"><Notice tone={msg.tone}>{msg.text}</Notice></div>}
         </Card>
@@ -310,7 +310,7 @@ export function ResetSection() {
   const [done, setDone] = useState('');
   return (
     <>
-      <SectionTitle title="Reset Settings" description="Return any part of READFLOW to its original settings. Active profiles and saved notes are kept unless you reset everything." />
+      <SectionTitle title="Reset Settings" description="Return any part of ReadEase to its original settings. Active profiles and saved notes are kept unless you reset everything." />
       <Card className="max-w-3xl">
         <ul className="divide-y divide-line">
           {RESETS.map(([path, label]) => (
@@ -319,7 +319,7 @@ export function ResetSection() {
           ))}
         </ul>
         <div className="mt-5 pt-4 border-t border-line flex items-center gap-3">
-          <Button variant="danger" onClick={async () => { if (confirm('Reset every READFLOW setting to its default?')) { await reset(); setDone('All settings reset.'); } }}>Reset everything</Button>
+          <Button variant="danger" onClick={async () => { if (confirm('Reset every ReadEase setting to its default?')) { await reset(); setDone('All settings reset.'); } }}>Reset everything</Button>
         </div>
         {done && <div className="mt-3" role="status"><Notice tone="ok">{done}</Notice></div>}
       </Card>

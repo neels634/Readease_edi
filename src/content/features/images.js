@@ -26,7 +26,7 @@ function onOver(e) {
   if (r.width < 80 || r.height < 60) return;
   removeBtn();
   current = img;
-  btn = h('button', { class: 'rf-btn rf-btn-sm rf-imgbtn', type: 'button', 'aria-label': 'Describe this image with READFLOW', style: { top: `${Math.max(4, r.top + 6)}px`, left: `${Math.max(4, r.left + 6)}px` }, onclick: () => describe(img), text: '🖼 Describe' });
+  btn = h('button', { class: 'rf-btn rf-btn-sm rf-imgbtn', type: 'button', 'aria-label': 'Describe this image with ReadEase', style: { top: `${Math.max(4, r.top + 6)}px`, left: `${Math.max(4, r.left + 6)}px` }, onclick: () => describe(img), text: '🖼 Describe' });
   layer('float').append(btn);
 }
 

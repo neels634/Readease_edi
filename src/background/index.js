@@ -1,5 +1,5 @@
 /**
- * READFLOW background service worker (MV3).
+ * ReadEase background service worker (MV3).
  * - First-run onboarding, context menus, keyboard commands
  * - Focus timer and break reminders (chrome.alarms survive worker suspension)
  * - Page zoom for low vision
@@ -27,19 +27,19 @@ chrome.runtime.onStartup.addListener(async () => syncFatigueAlarm(await loadSett
 async function createMenus() {
   await chrome.contextMenus.removeAll();
   const menus = [
-    { id: 'rf-ask', title: 'Ask READFLOW about “%s”', contexts: ['selection'] },
-    { id: 'rf-simplify', title: 'Simplify with READFLOW', contexts: ['selection'] },
+    { id: 'rf-ask', title: 'Ask ReadEase about “%s”', contexts: ['selection'] },
+    { id: 'rf-simplify', title: 'Simplify with ReadEase', contexts: ['selection'] },
     { id: 'rf-read-selection', title: 'Read aloud', contexts: ['selection'] },
-    { id: 'rf-read-here', title: 'READFLOW: Read aloud from here', contexts: ['page'] },
-    { id: 'rf-reader', title: 'READFLOW: Open reader view', contexts: ['page'] },
-    { id: 'rf-describe', title: 'Describe image with READFLOW', contexts: ['image'] },
+    { id: 'rf-read-here', title: 'ReadEase: Read aloud from here', contexts: ['page'] },
+    { id: 'rf-reader', title: 'ReadEase: Open reader view', contexts: ['page'] },
+    { id: 'rf-describe', title: 'Describe image with ReadEase', contexts: ['image'] },
   ];
   for (const m of menus) chrome.contextMenus.create(m);
 }
 
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   if (!tab?.id) return;
-  const to = (msg) => chrome.tabs.sendMessage(tab.id, msg).catch(() => notify('READFLOW cannot run on this page.'));
+  const to = (msg) => chrome.tabs.sendMessage(tab.id, msg).catch(() => notify('ReadEase cannot run on this page.'));
   switch (info.menuItemId) {
     case 'rf-ask': return to({ type: MSG.OPEN_ASSISTANT, text: info.selectionText });
     case 'rf-simplify': return to({ type: MSG.OPEN_ASSISTANT, text: info.selectionText, action: 'simplify' });
@@ -55,10 +55,10 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
 /* ------------------------------------------------------------------ */
 chrome.commands.onCommand.addListener(async (command, tab) => {
   const s = await loadSettings();
-  if (command === 'toggle-readflow') {
+  if (command === 'toggle-readease') {
     s.enabled = !s.enabled;
     await saveSettings(s);
-    return toastActive(`READFLOW ${s.enabled ? 'on' : 'off'}`);
+    return toastActive(`ReadEase ${s.enabled ? 'on' : 'off'}`);
   }
   if (command === 'toggle-ruler') {
     const focus = ['adhd', 'add'].find((p) => s.activeProfiles.includes(p));
@@ -90,7 +90,7 @@ async function toastActive(message, tone = 'info') {
   }
 }
 
-function notify(message, title = 'READFLOW') {
+function notify(message, title = 'ReadEase') {
   chrome.notifications.create({ type: 'basic', iconUrl: chrome.runtime.getURL('icons/icon-128.png'), title, message, priority: 1 });
 }
 
@@ -130,7 +130,7 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
       remind(`Focus session done. Take a ${t.breakMinutes}-minute break: look away, stretch, drink water.`);
     } else {
       await setTimer(null);
-      remind('Break over. Ready for another focus session? Start it from the READFLOW popup.');
+      remind('Break over. Ready for another focus session? Start it from the ReadEase popup.');
     }
   }
   if (alarm.name === 'rf-fatigue') {
@@ -156,14 +156,14 @@ onSettingsChanged((s) => syncFatigueAlarm(s));
 /* ------------------------------------------------------------------ */
 function friendlyError(err, url) {
   if (err?.name === 'AbortError') return 'The AI service took too long to answer. Please try again.';
-  if (err instanceof TypeError) return `Cannot reach the READFLOW AI server at ${url}. Start it (npm run server) or change the address in Settings → AI Assistant.`;
+  if (err instanceof TypeError) return `Cannot reach the ReadEase AI server at ${url}. Start it (npm run server) or change the address in Settings → AI Assistant.`;
   return err?.message || 'Unexpected error';
 }
 
 async function callBackend(path, body) {
   const s = await loadSettings();
   if (!s.ai.enabled) return { ok: false, error: 'The AI assistant is turned off in settings.' };
-  if (!s.ai.consent) return { ok: false, error: 'Please allow READFLOW to send the selected text to the AI service first.' };
+  if (!s.ai.consent) return { ok: false, error: 'Please allow ReadEase to send the selected text to the AI service first.' };
   const base = s.ai.backendUrl.replace(/\/+$/, '');
   if (!/^https?:\/\//i.test(base)) return { ok: false, error: 'The AI server address in settings is not a valid http(s) URL.' };
   if (/^http:\/\//i.test(base) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(base)) {
@@ -174,7 +174,7 @@ async function callBackend(path, body) {
   try {
     const res = await fetch(base + path, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-ReadFlow-Version': chrome.runtime.getManifest().version },
+      headers: { 'Content-Type': 'application/json', 'X-ReadEase-Version': chrome.runtime.getManifest().version },
       body: JSON.stringify(body),
       signal: ctrl.signal,
       credentials: 'omit',
@@ -278,7 +278,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
           await chrome.sidePanel.open({ windowId });
           return { ok: true };
         } catch (err) {
-          if (sender.tab?.id) chrome.tabs.sendMessage(sender.tab.id, { type: MSG.SHOW_TOAST, message: 'Open the side panel from the READFLOW toolbar popup.', tone: 'warn' }).catch(() => {});
+          if (sender.tab?.id) chrome.tabs.sendMessage(sender.tab.id, { type: MSG.SHOW_TOAST, message: 'Open the side panel from the ReadEase toolbar popup.', tone: 'warn' }).catch(() => {});
           return { ok: false, error: err.message };
         }
       }

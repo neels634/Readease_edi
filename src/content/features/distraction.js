@@ -12,7 +12,7 @@ const marked = new Set();
 
 function safeToHide(el, article) {
   if (!el || el === document.body || el === document.documentElement) return false;
-  if (el.closest('readflow-root')) return false;
+  if (el.closest('readease-root')) return false;
   if (article && (el.contains(article) || article.contains(el))) return false;
   if (el.matches('dialog[open], [role="dialog"], [aria-modal="true"]')) return false;
   return true;

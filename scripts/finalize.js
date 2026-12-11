@@ -17,4 +17,4 @@ if (/^\s*import\s/m.test(content)) {
   console.error('content.js must not contain ES imports');
   process.exit(1);
 }
-console.log(`READFLOW ${manifest.version} built: dist/ (content.js ${(content.length / 1024).toFixed(0)} KB)`);
+console.log(`ReadEase ${manifest.version} built: dist/ (content.js ${(content.length / 1024).toFixed(0)} KB)`);

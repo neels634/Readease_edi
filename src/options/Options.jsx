@@ -70,7 +70,7 @@ export default function Options() {
         </nav>
       </aside>
       <main id="main" tabIndex={-1} className="flex-1 min-w-0 px-8 py-8 outline-none" aria-label={label}>
-        {!settings.enabled && <div className="mb-5 rounded-[12px] border border-amber-500/50 bg-amber-500/10 px-4 py-3" role="status">READFLOW is turned off. Turn it on in General to apply your settings to web pages.</div>}
+        {!settings.enabled && <div className="mb-5 rounded-[12px] border border-amber-500/50 bg-amber-500/10 px-4 py-3" role="status">ReadEase is turned off. Turn it on in General to apply your settings to web pages.</div>}
         <div className="max-w-[1200px]"><Comp /></div>
       </main>
     </div>

@@ -1,5 +1,5 @@
 /**
- * Default settings for READFLOW. Every key the UI edits lives here, so
+ * Default settings for ReadEase. Every key the UI edits lives here, so
  * nothing in the extension relies on hardcoded preferences.
  * Stored under STORAGE_KEYS.settings and deep-merged with these defaults on read.
  */
@@ -169,7 +169,7 @@ export const DEFAULT_SETTINGS = {
   },
   privacy: {
     allowSavingNotes: true,
-    excludedSites: [], // hostnames where READFLOW stays off
+    excludedSites: [], // hostnames where ReadEase stays off
   },
 };
 

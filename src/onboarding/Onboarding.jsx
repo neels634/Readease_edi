@@ -83,13 +83,13 @@ export default function Onboarding() {
         <div className="max-w-3xl mx-auto">
           {step === 0 && (
             <>
-              <Heading sub="READFLOW makes any website calmer and easier to read: a focus ruler, readable fonts, high contrast, read-aloud and an AI helper that explains hard text. It takes about a minute to set up, and you can change everything later.">Welcome to READFLOW</Heading>
+              <Heading sub="ReadEase makes any website calmer and easier to read: a focus ruler, readable fonts, high contrast, read-aloud and an AI helper that explains hard text. It takes about a minute to set up, and you can change everything later.">Welcome to ReadEase</Heading>
               <div className="grid sm:grid-cols-3 gap-3 mb-8">
                 {[['ruler', 'Stay focused', 'Ruler, spotlight and fewer distractions'], ['type', 'Read comfortably', 'Fonts, spacing, colours and contrast'], ['sparkles', 'Understand more', 'Simplify, explain, translate, visualise']].map(([i, t, d]) => (
                   <Card key={t} className="p-4"><Icon name={i} size={22} className="text-accent" /><div className="font-bold mt-2">{t}</div><p className="text-muted text-[0.88rem]">{d}</p></Card>
                 ))}
               </div>
-              <p className="text-muted text-[0.9rem] mb-6">You will not be asked about any diagnosis. Just tell us what makes reading harder, and READFLOW suggests tools that may help.</p>
+              <p className="text-muted text-[0.9rem] mb-6">You will not be asked about any diagnosis. Just tell us what makes reading harder, and ReadEase suggests tools that may help.</p>
               <Button variant="primary" size="lg" onClick={() => setStep(1)}>Get started</Button>
             </>
           )}
@@ -160,7 +160,7 @@ export default function Onboarding() {
                 <Slider label="Text size" value={get('universal.fontScale')} onChange={(v) => set('universal.fontScale', v)} min={0.8} max={2.5} step={0.05} format={(v) => `${Math.round(v * 100)}%`} />
                 {font && <Select label="Reading font" value={get(font)} onChange={(v) => set(font, v)} options={Object.entries(FONTS).map(([k, v]) => [k, v.label])} />}
                 <Segmented label="Page theme" value={get('universal.pageTheme')} onChange={(v) => set('universal.pageTheme', v)} options={[['original', 'Original'], ['light', 'Light'], ['dark', 'Dark'], ['sepia', 'Sepia']]} />
-                <Segmented label="READFLOW appearance" value={get('appearance.theme')} onChange={(v) => set('appearance.theme', v)} options={[['system', 'System'], ['light', 'Light'], ['dark', 'Dark'], ['sepia', 'Sepia']]} />
+                <Segmented label="ReadEase appearance" value={get('appearance.theme')} onChange={(v) => set('appearance.theme', v)} options={[['system', 'System'], ['light', 'Light'], ['dark', 'Dark'], ['sepia', 'Sepia']]} />
                 <SwitchRow label="Focus ruler for every page" description="Also available any time with Alt + Shift + F." checked={get('universal.ruler')} onChange={(v) => set('universal.ruler', v)} />
                 <SwitchRow label="AI reading assistant" description="Appears when you select text. Nothing is sent until you choose an action and agree." checked={get('ai.enabled')} onChange={(v) => set('ai.enabled', v)} />
               </Card>
@@ -176,8 +176,8 @@ export default function Onboarding() {
                 <p className="mb-4">{draft.activeProfiles.length ? draft.activeProfiles.map((p) => PROFILES[p].name).join(', ') : 'None yet: reading tools are still available.'}</p>
                 <h2 className="font-bold mb-2">Try this</h2>
                 <ul className="list-disc pl-5 space-y-1 text-[0.95rem]">
-                  <li>Click the READFLOW icon in the toolbar (pin it from the puzzle-piece menu).</li>
-                  <li>Select text on any article and press <strong>Ask READFLOW</strong>.</li>
+                  <li>Click the ReadEase icon in the toolbar (pin it from the puzzle-piece menu).</li>
+                  <li>Select text on any article and press <strong>Ask ReadEase</strong>.</li>
                   <li>Press <kbd className="px-1.5 rounded bg-surface-2 border border-line">Alt + Shift + S</kbd> to hear a page read aloud.</li>
                 </ul>
               </Card>

@@ -1,4 +1,4 @@
-/** CSS for everything inside the READFLOW shadow root. */
+/** CSS for everything inside the ReadEase shadow root. */
 export const UI_CSS = `
 :host{--rf-accent:#4f46e5;--rf-ui-scale:1;
   --rf-bg:#ffffff;--rf-surface:#ffffff;--rf-surface-2:#f4f5f8;--rf-text:#16181d;--rf-muted:#5b6170;--rf-border:#d9dce3;

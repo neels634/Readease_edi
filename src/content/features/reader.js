@@ -1,6 +1,6 @@
 /**
  * Reader view (the "simplified reading interface"): a clean, sanitised copy of
- * the article inside READFLOW's shadow DOM, styled with the user's reading
+ * the article inside ReadEase's shadow DOM, styled with the user's reading
  * settings. The original page is untouched underneath; Esc closes.
  * Optional per-paragraph AI simplification keeps the original paragraph visible.
  */
@@ -76,7 +76,7 @@ function applyVars(cfg) {
 async function simplifyParagraph(p, btn) {
   if (!aiAvailable()) return toast('The AI assistant is turned off in settings.', { tone: 'warn' });
   if (!hasConsent()) {
-    if (!confirm('Send this paragraph to the READFLOW AI service to simplify it?')) return;
+    if (!confirm('Send this paragraph to the ReadEase AI service to simplify it?')) return;
     await grantConsent();
   }
   const existing = p.nextElementSibling?.nextElementSibling;

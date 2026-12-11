@@ -116,7 +116,7 @@ function observe(on) {
     observer = new MutationObserver((records) => {
       for (const r of records) {
         for (const n of r.addedNodes) {
-          if (n.nodeType === 1 && n.tagName !== 'READFLOW-ROOT' && !n.closest?.('readflow-root')) pending.push(n);
+          if (n.nodeType === 1 && n.tagName !== 'ReadEase-ROOT' && !n.closest?.('readease-root')) pending.push(n);
         }
       }
       if (pending.length) flush();

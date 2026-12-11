@@ -66,13 +66,13 @@ function show({ word, sentence, rect }) {
 }
 
 function onDblClick(e) {
-  if (isEditable(e.target) || e.target.closest?.('readflow-root, a, button')) return;
+  if (isEditable(e.target) || e.target.closest?.('readease-root, a, button')) return;
   const w = wordAt(e.clientX, e.clientY);
   if (w && /\p{L}/u.test(w.word)) show(w);
 }
 
 function onClick(e) {
-  if (!state.vocab || e.detail !== 1 || isEditable(e.target) || e.target.closest?.('readflow-root, a, button, input, label, summary')) return;
+  if (!state.vocab || e.detail !== 1 || isEditable(e.target) || e.target.closest?.('readease-root, a, button, input, label, summary')) return;
   const sel = document.getSelection();
   if (sel && !sel.isCollapsed) return;
   const w = wordAt(e.clientX, e.clientY);

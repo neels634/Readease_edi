@@ -81,7 +81,7 @@ export default function Popup() {
         <Logo size={26} />
         <div className="flex items-center gap-2">
           <span id="master-label" className="text-[0.8rem] font-semibold text-muted">{settings.enabled ? 'On' : 'Off'}</span>
-          <Switch checked={settings.enabled} onChange={(v) => update('enabled', v)} label="READFLOW on or off" />
+          <Switch checked={settings.enabled} onChange={(v) => update('enabled', v)} label="ReadEase on or off" />
           <button type="button" className="p-1.5 rounded-lg hover:bg-surface-2 cursor-pointer" aria-label="Open settings" title="Settings" onClick={() => chrome.runtime.openOptionsPage()}><Icon name="settings" /></button>
         </div>
       </header>
@@ -133,7 +133,7 @@ export default function Popup() {
               <option value="original">Original</option><option value="light">Light</option><option value="dark">Dark</option><option value="sepia">Sepia</option>
             </select>
           </label>
-          <label className="text-[0.8rem] font-semibold text-muted">READFLOW theme
+          <label className="text-[0.8rem] font-semibold text-muted">ReadEase theme
             <select className="mt-1 w-full bg-surface border border-line rounded-[10px] px-2 py-1.5 text-fg" value={settings.appearance.theme} onChange={(e) => update('appearance.theme', e.target.value)}>
               <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="sepia">Sepia</option>
             </select>

@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "READFLOW – Reading & Accessibility Companion",
-  "short_name": "READFLOW",
+  "name": "ReadEase – Reading & Accessibility Companion",
+  "short_name": "ReadEase",
   "version": "1.0.0",
   "description": "Make any website easier to read: focus ruler, dyslexia fonts, high contrast, read-aloud and an AI reading assistant.",
   "minimum_chrome_version": "116",
   "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
   "action": {
-    "default_title": "READFLOW",
+    "default_title": "ReadEase",
     "default_popup": "src/popup/index.html",
     "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png" }
   },
@@ -29,7 +29,7 @@
     { "resources": ["fonts/*.woff2", "data/wordlist.txt"], "matches": ["http://*/*", "https://*/*", "file:///*"] }
   ],
   "commands": {
-    "toggle-readflow": { "suggested_key": { "default": "Alt+Shift+R" }, "description": "Turn READFLOW on or off" },
+    "toggle-readease": { "suggested_key": { "default": "Alt+Shift+R" }, "description": "Turn ReadEase on or off" },
     "toggle-ruler": { "suggested_key": { "default": "Alt+Shift+F" }, "description": "Show or hide the focus ruler" },
     "read-aloud": { "suggested_key": { "default": "Alt+Shift+S" }, "description": "Read aloud (selection or page) / pause" },
     "open-assistant": { "suggested_key": { "default": "Alt+Shift+A" }, "description": "Open the AI assistant for the selected text" }

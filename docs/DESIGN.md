@@ -1,8 +1,8 @@
-# READFLOW interface design
+# ReadEase interface design
 
 ## Principles
 
-1. **Calm by default.** Neutral surfaces, one accent colour, no motion unless it carries meaning. Reduced motion is honoured everywhere (system setting or READFLOW's own switch).
+1. **Calm by default.** Neutral surfaces, one accent colour, no motion unless it carries meaning. Reduced motion is honoured everywhere (system setting or ReadEase's own switch).
 2. **Every control says what it does.** Each switch has a one-line plain-English description. No jargon, no medical language, no diagnosis.
 3. **The original is always one step away.** Every page change is reversible; AI answers always show the original text above the result.
 4. **Keyboard first.** Every control is a native element (or has the matching ARIA role), has a visible focus ring, and is reachable with Tab. The dashboard has a skip link.
@@ -28,10 +28,10 @@ Spacing follows a 4px grid; cards use 16px radius, buttons and inputs 10px; mini
 
 ## Surfaces
 
-* **Popup (380px).** Logo, master switch, settings button; a notice when the page cannot be changed; six profile cards with switches; a reading-tools grid (read page/pause/stop, read selection, reader view, ruler, word by word, auto-scroll, AI assistant, progress); text size stepper; page theme and READFLOW theme; focus timer; "turn off on this site".
+* **Popup (380px).** Logo, master switch, settings button; a notice when the page cannot be changed; six profile cards with switches; a reading-tools grid (read page/pause/stop, read selection, reader view, ruler, word by word, auto-scroll, AI assistant, progress); text size stepper; page theme and ReadEase theme; focus timer; "turn off on this site".
 * **Settings dashboard.** Left navigation with 14 sections (General, ADHD, ADD, Dyslexia, Low Vision, Reading Fatigue, English Learner, Focus Ruler, Speech & Voice, AI Assistant, Appearance, Keyboard Shortcuts, Privacy & Security, Reset). Dots mark active profiles. Sections are two-column card grids that fold to one column on narrow windows. Live previews where a setting is visual (ruler).
 * **Side panel.** Tabs: Assistant, Read aloud, Notes.
-* **In-page UI.** Lives in a shadow root so page CSS cannot touch it: selection bubble, draggable assistant panel (consent card first), word cards, toasts, reading progress bar, speech player bar, image-describe button, reader view. It follows the READFLOW theme and accent.
+* **In-page UI.** Lives in a shadow root so page CSS cannot touch it: selection bubble, draggable assistant panel (consent card first), word cards, toasts, reading progress bar, speech player bar, image-describe button, reader view. It follows the ReadEase theme and accent.
 * **Onboarding.** Six steps (welcome, what makes reading hard, profiles, recommended settings, customise, done) with a progress indicator and *Skip* on every step. Users describe needs, never conditions; profiles are suggested, not assigned.
 
 ## Screenshots

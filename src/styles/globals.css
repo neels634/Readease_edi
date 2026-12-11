@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* READFLOW design tokens. Themes switch by html[data-theme]. */
+/* ReadEase design tokens. Themes switch by html[data-theme]. */
 @theme {
   --color-bg: var(--rf-bg);
   --color-surface: var(--rf-surface);

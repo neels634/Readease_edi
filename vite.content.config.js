@@ -9,6 +9,6 @@ export default defineConfig({
     emptyOutDir: false,
     target: 'chrome116',
     sourcemap: process.env.RF_DEV === '1' ? 'inline' : false,
-    lib: { entry: 'src/content/index.js', formats: ['iife'], name: 'ReadflowContent', fileName: () => 'content.js' },
+    lib: { entry: 'src/content/index.js', formats: ['iife'], name: 'ReadEaseContent', fileName: () => 'content.js' },
   },
 });

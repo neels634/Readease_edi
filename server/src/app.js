@@ -1,5 +1,5 @@
 /**
- * READFLOW AI server request handling (framework-free, Node >= 18).
+ * ReadEase AI server request handling (framework-free, Node >= 18).
  * Privacy: request text is processed in memory and never logged or stored.
  */
 import { ACTIONS, VISUAL_SCHEMA, buildSystem, buildUserMessage, buildImageSystem } from './prompts.js';
@@ -131,14 +131,14 @@ export function createApp({ provider, allowedExtensionIds = [], rateLimit = 30, 
       res.writeHead(204, {
         'Access-Control-Allow-Origin': origin || '*',
         'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, X-ReadFlow-Version',
+        'Access-Control-Allow-Headers': 'Content-Type, X-ReadEase-Version',
         'Access-Control-Max-Age': '600',
         Vary: 'Origin',
       });
       return res.end();
     }
     if (req.method === 'GET' && url.pathname === '/health') {
-      return send(res, 200, { ok: true, service: 'readflow-server', provider: provider.name, model: provider.model }, origin);
+      return send(res, 200, { ok: true, service: 'readease-server', provider: provider.name, model: provider.model }, origin);
     }
     const routes = { '/v1/assist': assist, '/v1/describe-image': describeImage };
     const route = routes[url.pathname];
@@ -148,11 +148,11 @@ export function createApp({ provider, allowedExtensionIds = [], rateLimit = 30, 
     try {
       const body = await readJson(req);
       const result = await route(body);
-      log.info?.(`[readflow] ${url.pathname} ${body.action || 'image'} ok ${Date.now() - started}ms`);
+      log.info?.(`[readease] ${url.pathname} ${body.action || 'image'} ok ${Date.now() - started}ms`);
       return send(res, 200, result, origin);
     } catch (err) {
       const status = err.status || 500;
-      log.warn?.(`[readflow] ${url.pathname} failed ${status}: ${err.message}`);
+      log.warn?.(`[readease] ${url.pathname} failed ${status}: ${err.message}`);
       return send(res, status, { error: status === 500 ? 'Internal server error' : err.message }, origin);
     }
   };

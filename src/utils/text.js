@@ -9,7 +9,7 @@ const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'SVG', 'MA
 
 export function isOurNode(node) {
   const el = node.nodeType === 1 ? node : node.parentElement;
-  return !!el?.closest?.('readflow-root, [data-rf-ui]');
+  return !!el?.closest?.('readease-root, [data-rf-ui]');
 }
 
 export function textNodesOf(el) {
@@ -17,7 +17,7 @@ export function textNodesOf(el) {
     acceptNode(n) {
       const p = n.parentElement;
       if (!p || SKIP_TAGS.has(p.tagName.toUpperCase())) return NodeFilter.FILTER_REJECT;
-      if (p.closest('sup.reference, .mw-editsection, [aria-hidden="true"], readflow-root')) return NodeFilter.FILTER_REJECT;
+      if (p.closest('sup.reference, .mw-editsection, [aria-hidden="true"], readease-root')) return NodeFilter.FILTER_REJECT;
       return n.nodeValue.length ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
     },
   });

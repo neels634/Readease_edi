@@ -31,7 +31,7 @@ function currentSelection() {
   if (text.length < 2) return null;
   const node = sel.anchorNode;
   const el = node?.nodeType === 1 ? node : node?.parentElement;
-  if (isEditable(el) || el?.closest?.('readflow-root')) return null;
+  if (isEditable(el) || el?.closest?.('readease-root')) return null;
   return { text: text.slice(0, 8000), rect: sel.getRangeAt(0).getBoundingClientRect() };
 }
 
@@ -44,15 +44,15 @@ function showBubble(sel) {
   hideBubble();
   const top = sel.rect.bottom + 8 > innerHeight - 50 ? sel.rect.top - 46 : sel.rect.bottom + 8;
   const left = Math.min(innerWidth - 230, Math.max(8, sel.rect.left + sel.rect.width / 2 - 100));
-  bubble = h('div', { class: 'rf-bubble', role: 'toolbar', 'aria-label': 'READFLOW', style: { top: `${top}px`, left: `${left}px` } },
-    h('button', { type: 'button', onclick: () => openAssistant(sel.text) }, h('span', { class: 'rf-logo', 'aria-hidden': 'true', text: 'R' }), 'Ask READFLOW'),
+  bubble = h('div', { class: 'rf-bubble', role: 'toolbar', 'aria-label': 'ReadEase', style: { top: `${top}px`, left: `${left}px` } },
+    h('button', { type: 'button', onclick: () => openAssistant(sel.text) }, h('span', { class: 'rf-logo', 'aria-hidden': 'true', text: 'R' }), 'Ask ReadEase'),
     h('button', { type: 'button', 'aria-label': 'Read selection aloud', title: 'Read aloud', onclick: () => { readSelection(); hideBubble(); } }, '🔊'));
   layer('float').append(bubble);
 }
 
 function onSelectionEnd(e) {
   if (!enabled || !aiAvailable()) return;
-  if (e.target?.closest?.('readflow-root') || e.composedPath?.().some((n) => n?.tagName === 'READFLOW-ROOT')) return;
+  if (e.target?.closest?.('readease-root') || e.composedPath?.().some((n) => n?.tagName === 'ReadEase-ROOT')) return;
   setTimeout(() => {
     const sel = currentSelection();
     if (sel) showBubble(sel);
@@ -94,7 +94,7 @@ export function openAssistant(text, { action } = {}) {
     return;
   }
   if (!aiAvailable()) {
-    toast('The AI assistant is turned off in READFLOW settings.', { tone: 'warn' });
+    toast('The AI assistant is turned off in ReadEase settings.', { tone: 'warn' });
     return;
   }
   closeAssistant();
@@ -115,7 +115,7 @@ function buildPanel() {
     input, h('button', { class: 'rf-btn rf-btn-primary', type: 'submit', text: 'Ask' }));
   const head = h('div', { class: 'rf-panel-head' },
     h('span', { class: 'rf-logo', 'aria-hidden': 'true', text: 'R' }),
-    h('h2', { id: 'rf-panel-title', text: 'READFLOW Assistant' }),
+    h('h2', { id: 'rf-panel-title', text: 'ReadEase Assistant' }),
     h('button', { class: 'rf-icon-btn', type: 'button', 'aria-label': 'Open in side panel', title: 'Open in side panel', onclick: openSidePanel, text: '⇲' }),
     h('button', { class: 'rf-icon-btn', type: 'button', 'aria-label': 'Close assistant', title: 'Close (Esc)', onclick: closeAssistant, text: '×' }));
   panel = h('section', { class: 'rf-panel', role: 'dialog', 'aria-labelledby': 'rf-panel-title', 'aria-modal': 'false' },
@@ -166,7 +166,7 @@ function showConsent(onAllow) {
   const box = panel.querySelector('.rf-result');
   box.replaceChildren(h('div', { class: 'rf-consent' },
     h('h3', { text: 'Send this text to the AI service?' }),
-    h('p', { text: 'To answer, READFLOW sends only the text you selected (and the page title, if enabled) to your READFLOW AI server, which forwards it to the AI provider.' }),
+    h('p', { text: 'To answer, ReadEase sends only the text you selected (and the page title, if enabled) to your ReadEase AI server, which forwards it to the AI provider.' }),
     h('ul', {}, h('li', { text: 'The rest of the page is never sent.' }), h('li', { text: 'Nothing is stored unless you press "Save note".' }), h('li', { text: 'You can withdraw consent in Settings → Privacy.' })),
     h('div', { class: 'rf-row' },
       h('button', { class: 'rf-btn rf-btn-primary', type: 'button', onclick: async () => { await grantConsent(); onAllow(); }, text: 'Allow and continue' }),
@@ -217,7 +217,7 @@ async function saveResult() {
   if (!s.privacy.allowSavingNotes) return toast('Saving notes is turned off in Privacy settings.', { tone: 'warn' });
   const turn = session.turns.at(-1);
   await saveNote({ title: `${turn.action === 'followup' ? 'Answer' : turn.action[0].toUpperCase() + turn.action.slice(1)}: ${session.text.slice(0, 60)}`, content: turn.content, original: session.text, sourceTitle: pageTitle(), sourceUrl: location.href });
-  toast('Saved to READFLOW notes (side panel).');
+  toast('Saved to ReadEase notes (side panel).');
 }
 
 function openSidePanel() {

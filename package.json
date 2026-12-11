@@ -1,8 +1,8 @@
 {
-  "name": "readflow",
+  "name": "readease",
   "private": true,
   "version": "1.0.0",
-  "description": "READFLOW: AI-powered web accessibility and reading companion (Chrome Extension, Manifest V3)",
+  "description": "ReadEase: AI-powered web accessibility and reading companion (Chrome Extension, Manifest V3)",
   "type": "module",
   "scripts": {
     "assets": "node scripts/assets.js",

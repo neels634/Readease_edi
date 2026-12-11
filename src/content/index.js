@@ -1,5 +1,5 @@
 /**
- * READFLOW content script entry. Loads settings, applies them, keeps them in
+ * ReadEase content script entry. Loads settings, applies them, keeps them in
  * sync across tabs, and answers commands from the popup, side panel and
  * background worker.
  */
@@ -21,8 +21,8 @@ import { wordCount } from '../utils/text.js';
 import { clamp } from '../shared/deep.js';
 
 (function main() {
-  if (window.__readflowLoaded || document.contentType?.includes('xml') && !document.body) return;
-  window.__readflowLoaded = true;
+  if (window.__readeaseLoaded || document.contentType?.includes('xml') && !document.body) return;
+  window.__readeaseLoaded = true;
   const host = location.hostname;
   let settings = null;
 
@@ -31,7 +31,7 @@ import { clamp } from '../shared/deep.js';
     apply(computeEffective(s, host));
   };
 
-  loadSettings().then(refresh).catch((err) => console.warn('[READFLOW] could not load settings', err));
+  loadSettings().then(refresh).catch((err) => console.warn('[ReadEase] could not load settings', err));
   onSettingsChanged(refresh);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => settings && refresh(settings));
 
@@ -50,7 +50,7 @@ import { clamp } from '../shared/deep.js';
   chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
     const cfg = getConfig();
     const on = !!cfg?.enabled;
-    const need = () => { toast('READFLOW is turned off for this page.', { tone: 'warn' }); reply({ ok: false, error: 'READFLOW is off for this page' }); };
+    const need = () => { toast('ReadEase is turned off for this page.', { tone: 'warn' }); reply({ ok: false, error: 'ReadEase is off for this page' }); };
     switch (msg?.type) {
       case MSG.GET_PAGE_INFO: {
         const { isArticle, root } = findArticle(true);

@@ -1,4 +1,4 @@
-/** Shared constants for every READFLOW context (UI pages, content script, worker). */
+/** Shared constants for every ReadEase context (UI pages, content script, worker). */
 
 export const STORAGE_KEYS = {
   settings: 'rf.settings',

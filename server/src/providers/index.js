@@ -12,7 +12,7 @@ const REGISTRY = {
   anthropic: createAnthropicProvider,
 };
 
-export function createProvider(name = process.env.READFLOW_AI_PROVIDER || 'anthropic') {
+export function createProvider(name = process.env.ReadEase_AI_PROVIDER || 'anthropic') {
   const factory = REGISTRY[name];
   if (!factory) throw new Error(`Unknown AI provider "${name}". Available: ${Object.keys(REGISTRY).join(', ')}`);
   return factory();

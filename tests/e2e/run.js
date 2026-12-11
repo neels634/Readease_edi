@@ -2,7 +2,7 @@
  * End-to-end tests: loads the built extension (dist/, built with RF_DEV=1 so the
  * shadow root is inspectable) into Chromium and exercises it on fixture pages
  * that reproduce real site structures (MediaWiki, news, docs, dynamic SPA).
- * A local READFLOW server with a stub provider stands in for the AI.
+ * A local ReadEase server with a stub provider stands in for the AI.
  *   RF_DEV=1 npm run build && npm run test:e2e
  */
 import { createRequire } from 'node:module';
@@ -84,7 +84,7 @@ const setSettings = async (patchFn) => {
   await new Promise((r) => setTimeout(r, 350));
 };
 const resetSettings = () => sw.evaluate(() => chrome.storage.local.clear()).then(() => new Promise((r) => setTimeout(r, 300)));
-const shadow = (page, sel) => page.evaluate((s) => !!document.querySelector('readflow-root')?.shadowRoot?.querySelector(s), sel);
+const shadow = (page, sel) => page.evaluate((s) => !!document.querySelector('readease-root')?.shadowRoot?.querySelector(s), sel);
 const URL_ = (f) => `http://127.0.0.1:5179/${f}`;
 
 const page = await ctx.newPage();
@@ -104,7 +104,7 @@ await check('ADHD ruler draws a band that follows the mouse', async () => {
   await page.mouse.move(600, 300);
   await page.mouse.move(610, 320);
   await page.waitForTimeout(200);
-  const band = await page.evaluate(() => { const b = document.querySelector('readflow-root').shadowRoot.querySelector('.rf-band'); const r = b.getBoundingClientRect(); return { display: b.style.display, top: r.top, h: r.height }; });
+  const band = await page.evaluate(() => { const b = document.querySelector('readease-root').shadowRoot.querySelector('.rf-band'); const r = b.getBoundingClientRect(); return { display: b.style.display, top: r.top, h: r.height }; });
   assert(band.display === 'block' && band.top < 320 && band.top + band.h > 320, JSON.stringify(band));
   await page.screenshot({ path: join(shots, 'adhd-ruler-wiki.png') });
 });
@@ -152,7 +152,7 @@ await check('ADD paragraph spotlight + article dimming', async () => {
   await page.waitForTimeout(250);
   await page.keyboard.press('Alt+ArrowDown');
   await page.waitForTimeout(400);
-  const dims = await page.evaluate(() => [...document.querySelector('readflow-root').shadowRoot.querySelectorAll('.rf-dim')].filter((d) => d.style.display === 'block').length);
+  const dims = await page.evaluate(() => [...document.querySelector('readease-root').shadowRoot.querySelectorAll('.rf-dim')].filter((d) => d.style.display === 'block').length);
   assert(dims === 4, `dims ${dims}`);
   await page.screenshot({ path: join(shots, 'add-spotlight.png') });
 });
@@ -192,7 +192,7 @@ await check('word-by-word stepper', async () => {
   await page.waitForTimeout(200);
   assert(await shadow(page, '.rf-bar-stepper'), 'no stepper');
   await page.keyboard.press('ArrowRight');
-  const word = await page.evaluate(() => document.querySelector('readflow-root').shadowRoot.querySelector('.rf-step-word').textContent);
+  const word = await page.evaluate(() => document.querySelector('readease-root').shadowRoot.querySelector('.rf-step-word').textContent);
   assert(word.length > 0, 'no word');
   await page.keyboard.press('Escape');
   assert(!(await shadow(page, '.rf-bar-stepper')), 'stepper not closed');
@@ -222,7 +222,7 @@ await check('magnifier shows the hovered sentence', async () => {
   const box = await page.locator('article p').first().boundingBox();
   await page.mouse.move(box.x + 50, box.y + 10);
   await page.waitForTimeout(250);
-  const t = await page.evaluate(() => document.querySelector('readflow-root').shadowRoot.querySelector('.rf-mag')?.textContent || '');
+  const t = await page.evaluate(() => document.querySelector('readease-root').shadowRoot.querySelector('.rf-mag')?.textContent || '');
   assert(t.startsWith('City officials'), t.slice(0, 40));
 });
 await check('image describe button appears on hover', async () => {
@@ -232,7 +232,7 @@ await check('image describe button appears on hover', async () => {
 });
 await check('grayscale filter overlay', async () => {
   await setSettings((s) => { s.profiles.lowVision.grayscale = true; s.profiles.lowVision.magnifier = false; });
-  const f = await page.evaluate(() => document.querySelector('readflow-root').shadowRoot.querySelector('.rf-filter')?.style.backdropFilter);
+  const f = await page.evaluate(() => document.querySelector('readease-root').shadowRoot.querySelector('.rf-filter')?.style.backdropFilter);
   assert(f?.includes('grayscale'), String(f));
 });
 
@@ -247,7 +247,7 @@ await check('fatigue: sepia page, progress bar', async () => {
   assert(await shadow(page, '.rf-progress'), 'no progress');
   await page.mouse.wheel(0, 500);
   await page.waitForTimeout(300);
-  const label = await page.evaluate(() => document.querySelector('readflow-root').shadowRoot.querySelector('.rf-progress-label').textContent);
+  const label = await page.evaluate(() => document.querySelector('readease-root').shadowRoot.querySelector('.rf-progress-label').textContent);
   assert(/\d+% · \d+ min left|Finished/.test(label), label);
   await page.screenshot({ path: join(shots, 'fatigue-wiki.png') });
 });
@@ -276,7 +276,7 @@ await check('reader view renders sanitised article', async () => {
   await page.click('h1');
   await page.keyboard.press('Alt+Shift+KeyV');
   await page.waitForTimeout(300);
-  const r = await page.evaluate(() => { const d = document.querySelector('readflow-root').shadowRoot.querySelector('.rf-reader-doc'); return d && { p: d.querySelectorAll('p').length, edit: d.textContent.includes('[edit]'), ref: d.textContent.includes('[1]'), scripts: d.querySelectorAll('script,style').length }; });
+  const r = await page.evaluate(() => { const d = document.querySelector('readease-root').shadowRoot.querySelector('.rf-reader-doc'); return d && { p: d.querySelectorAll('p').length, edit: d.textContent.includes('[edit]'), ref: d.textContent.includes('[1]'), scripts: d.querySelectorAll('script,style').length }; });
   assert(r && r.p >= 8 && !r.edit && !r.ref && r.scripts === 0, JSON.stringify(r));
   await page.screenshot({ path: join(shots, 'reader-view.png') });
   await page.keyboard.press('Escape');
@@ -302,7 +302,7 @@ await check('read aloud: sentence highlight + player bar (if a voice exists)', a
   await page.bringToFront();
   await sw.evaluate(async () => { for (const t of await chrome.tabs.query({ active: true })) chrome.tabs.sendMessage(t.id, { type: 'rf:tts:readPage' }).catch(() => {}); });
   await page.waitForTimeout(1200);
-  const ui = await page.evaluate(() => { const r = document.querySelector('readflow-root').shadowRoot; return { bar: !!r.querySelector('.rf-bar'), toast: r.querySelector('.rf-toast-text')?.textContent || '' }; });
+  const ui = await page.evaluate(() => { const r = document.querySelector('readease-root').shadowRoot; return { bar: !!r.querySelector('.rf-bar'), toast: r.querySelector('.rf-toast-text')?.textContent || '' }; });
   const hl = await page.evaluate(() => CSS.highlights.has('rf-sentence'));
   console.log(`      (headless voices: ${voices}; player: ${ui.bar}; sentence highlight: ${hl}; message: ${ui.toast || '-'})`);
   if (voices) assert(ui.bar && hl, 'voices available but no player/highlight');
@@ -333,39 +333,39 @@ await check('selection bubble → panel → consent → stub answer', async () =
   await page.mouse.up();
   await page.waitForTimeout(200);
   assert(await shadow(page, '.rf-bubble'), 'no bubble');
-  await page.evaluate(() => document.querySelector('readflow-root').shadowRoot.querySelector('.rf-bubble button').click());
+  await page.evaluate(() => document.querySelector('readease-root').shadowRoot.querySelector('.rf-bubble button').click());
   assert(await shadow(page, '.rf-panel'), 'no panel');
-  await page.evaluate(() => document.querySelector('readflow-root').shadowRoot.querySelector('[data-action="explain"]').click());
+  await page.evaluate(() => document.querySelector('readease-root').shadowRoot.querySelector('[data-action="explain"]').click());
   await page.waitForTimeout(150);
   assert(await shadow(page, '.rf-consent'), 'no consent prompt');
   assert(aiCalls.length === 0, 'sent before consent!');
-  await page.evaluate(() => document.querySelector('readflow-root').shadowRoot.querySelector('.rf-consent .rf-btn-primary').click());
-  await page.waitForFunction(() => document.querySelector('readflow-root').shadowRoot.querySelector('.rf-result')?.textContent.includes('stub answer'), null, { timeout: 5000 });
-  const txt = await page.evaluate(() => document.querySelector('readflow-root').shadowRoot.querySelector('.rf-result').textContent);
+  await page.evaluate(() => document.querySelector('readease-root').shadowRoot.querySelector('.rf-consent .rf-btn-primary').click());
+  await page.waitForFunction(() => document.querySelector('readease-root').shadowRoot.querySelector('.rf-result')?.textContent.includes('stub answer'), null, { timeout: 5000 });
+  const txt = await page.evaluate(() => document.querySelector('readease-root').shadowRoot.querySelector('.rf-result').textContent);
   assert(txt.includes('stub answer for: Explain'), txt);
   const sent = aiCalls.at(-1).messages[0].content;
   assert(sent.includes('<selected_text>') && !sent.includes('Navbox link'), 'sent more than the selection');
   await page.screenshot({ path: join(shots, 'assistant-panel.png') });
 });
 await check('visualize renders a diagram; follow-up keeps context', async () => {
-  await page.evaluate(() => document.querySelector('readflow-root').shadowRoot.querySelector('[data-action="visualize"]').click());
-  await page.waitForFunction(() => document.querySelector('readflow-root').shadowRoot.querySelector('.rf-dg-steps'), null, { timeout: 5000 });
-  await page.evaluate(() => { const r = document.querySelector('readflow-root').shadowRoot; r.querySelector('.rf-followup input').value = 'Why is it green?'; r.querySelector('.rf-followup button').click(); });
-  await page.waitForFunction(() => document.querySelector('readflow-root').shadowRoot.querySelector('.rf-turn-q'), null, { timeout: 5000 });
+  await page.evaluate(() => document.querySelector('readease-root').shadowRoot.querySelector('[data-action="visualize"]').click());
+  await page.waitForFunction(() => document.querySelector('readease-root').shadowRoot.querySelector('.rf-dg-steps'), null, { timeout: 5000 });
+  await page.evaluate(() => { const r = document.querySelector('readease-root').shadowRoot; r.querySelector('.rf-followup input').value = 'Why is it green?'; r.querySelector('.rf-followup button').click(); });
+  await page.waitForFunction(() => document.querySelector('readease-root').shadowRoot.querySelector('.rf-turn-q'), null, { timeout: 5000 });
   const last = aiCalls.at(-1).messages;
   assert(last.length >= 3 && last.at(-1).content.includes('Why is it green?'), JSON.stringify(last.map((m) => m.role)));
 });
 await check('AI errors are shown with retry when the server is down', async () => {
   await setSettings((s) => { s.ai.backendUrl = 'http://127.0.0.1:9'; });
-  await page.evaluate(() => document.querySelector('readflow-root').shadowRoot.querySelector('[data-action="summarize"]').click());
-  await page.waitForFunction(() => document.querySelector('readflow-root').shadowRoot.querySelector('.rf-error'), null, { timeout: 8000 });
-  const t = await page.evaluate(() => document.querySelector('readflow-root').shadowRoot.querySelector('.rf-error').textContent);
+  await page.evaluate(() => document.querySelector('readease-root').shadowRoot.querySelector('[data-action="summarize"]').click());
+  await page.waitForFunction(() => document.querySelector('readease-root').shadowRoot.querySelector('.rf-error'), null, { timeout: 8000 });
+  const t = await page.evaluate(() => document.querySelector('readease-root').shadowRoot.querySelector('.rf-error').textContent);
   assert(t.includes('Cannot reach') && t.includes('Try again'), t);
 });
 await check('master switch removes everything', async () => {
   await setSettings((s) => { s.ai.backendUrl = 'http://localhost:8787'; s.activeProfiles = ['adhd', 'dyslexia', 'lowVision']; });
   await setSettings((s) => { s.enabled = false; });
-  const r = await page.evaluate(() => ({ host: !!document.querySelector('readflow-root'), sheets: document.adoptedStyleSheets.length, styled: document.querySelectorAll('[style*="font-size"]').length, hl: CSS.highlights.size }));
+  const r = await page.evaluate(() => ({ host: !!document.querySelector('readease-root'), sheets: document.adoptedStyleSheets.length, styled: document.querySelectorAll('[style*="font-size"]').length, hl: CSS.highlights.size }));
   assert(!r.host && r.sheets === 0 && r.styled === 0 && r.hl === 0, JSON.stringify(r));
 });
 

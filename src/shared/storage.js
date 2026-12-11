@@ -78,7 +78,7 @@ export async function deleteNote(id) {
   await area().set({ [STORAGE_KEYS.notes]: notes.filter((n) => n.id !== id) });
 }
 
-/** Privacy: wipe everything READFLOW stored. */
+/** Privacy: wipe everything ReadEase stored. */
 export async function clearAllData() {
   await chrome.storage.local.clear();
   if (chrome.storage.session) await chrome.storage.session.clear();

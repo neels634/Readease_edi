@@ -1,5 +1,5 @@
 /**
- * READFLOW accessible component kit. Native elements first, explicit labels,
+ * ReadEase accessible component kit. Native elements first, explicit labels,
  * visible focus, ARIA only where native semantics are missing.
  */
 import { useId } from 'react';
@@ -19,7 +19,7 @@ export function Logo({ size = 28, withText = true }) {
         <path d="M34 30 h40 M34 98 h56" stroke="rgba(255,255,255,.65)" strokeWidth="8" strokeLinecap="round" />
         <path d="M34 64 h60" stroke="#1e1b4b" strokeWidth="9" strokeLinecap="round" />
       </svg>
-      {withText && <span className="font-extrabold tracking-tight text-[1.05rem]">READFLOW</span>}
+      {withText && <span className="font-extrabold tracking-tight text-[1.05rem]">ReadEase</span>}
     </span>
   );
 }

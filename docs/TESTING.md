@@ -1,4 +1,4 @@
-# Testing READFLOW
+# Testing ReadEase
 
 ## Unit tests
 
@@ -25,14 +25,14 @@ npm run test:e2e
 | `docs.html` | A documentation site with code blocks and icon fonts |
 | `spa.html` | A single-page app that adds content after load |
 
-Covered: master switch and per-site off; onboarding, popup and dashboard rendering; ADHD ruler, dimming, sentence highlight, distraction removal, link blocking with buttons and forms still working; ADD spotlight with independent settings; dyslexia font and spacing, syllables, word stepper; low-vision contrast schemes, text size, zoom, filters, cursor, link highlighting, magnifier, image description; fatigue sepia, brightness and progress; ESL difficult words and word cards; read aloud with player and highlighting; auto-scroll; reader view; AI bubble, consent, all actions and follow-up through the stub backend; side panel; dynamic content re-application; and full restoration when READFLOW is turned off.
+Covered: master switch and per-site off; onboarding, popup and dashboard rendering; ADHD ruler, dimming, sentence highlight, distraction removal, link blocking with buttons and forms still working; ADD spotlight with independent settings; dyslexia font and spacing, syllables, word stepper; low-vision contrast schemes, text size, zoom, filters, cursor, link highlighting, magnifier, image description; fatigue sepia, brightness and progress; ESL difficult words and word cards; read aloud with player and highlighting; auto-scroll; reader view; AI bubble, consent, all actions and follow-up through the stub backend; side panel; dynamic content re-application; and full restoration when ReadEase is turned off.
 
 Speech in headless Chromium needs `speech-dispatcher` and a voice such as `espeak-ng`; without voices the test still checks the player and the error message.
 
 ## Manual checks before a release
 
 1. Load `dist/` unpacked; visit Wikipedia, a large news site, GitHub, Google Docs (read only), and a site with a strict CSP.
-2. With each profile on, check the page still scrolls, links and forms work, and turning READFLOW off restores the page exactly.
+2. With each profile on, check the page still scrolls, links and forms work, and turning ReadEase off restores the page exactly.
 3. Run the backend with real credentials and try every assistant action once.
 4. Keyboard only: Tab through popup, dashboard and assistant panel; check focus rings and Esc.
 5. Screen reader (NVDA or VoiceOver): popup and dashboard controls announce their names and states.

@@ -94,7 +94,7 @@ function Assistant({ settings }) {
       {err === 'consent' ? (
         <Notice>
           <p className="font-semibold mb-1">Send the text to the AI service?</p>
-          <p className="mb-2">READFLOW sends only the text above to your READFLOW AI server. Nothing is stored unless you save a note.</p>
+          <p className="mb-2">ReadEase sends only the text above to your ReadEase AI server. Nothing is stored unless you save a note.</p>
           <div className="flex gap-2"><Button size="sm" variant="primary" onClick={() => { setConsent(true); setErr(null); }}>Allow</Button><Button size="sm" onClick={() => setErr(null)}>Not now</Button></div>
         </Notice>
       ) : err && <div role="alert"><Notice tone="error">{err}</Notice></div>}
@@ -140,7 +140,7 @@ function Notes() {
     const md = notes.map((n) => `## ${n.title}\n\n${n.sourceTitle ? `_${n.sourceTitle}_\n\n` : ''}${n.content}\n`).join('\n---\n\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
-    a.download = 'readflow-notes.md';
+    a.download = 'readease-notes.md';
     a.click();
   };
   if (!notes.length) return <p className="text-muted">No notes yet. In the assistant, press <strong>Save note</strong> to keep an answer here. Notes stay in this browser.</p>;

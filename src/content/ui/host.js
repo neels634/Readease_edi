@@ -1,5 +1,5 @@
 /**
- * The single shadow-DOM host for everything READFLOW draws on a page.
+ * The single shadow-DOM host for everything ReadEase draws on a page.
  * Page CSS cannot reach inside; our CSS cannot leak out. The host is
  * attached to <html> (not <body>) so page body styles never affect it.
  */
@@ -12,7 +12,7 @@ const layers = {};
 
 export function getRoot() {
   if (root && host.isConnected) return root;
-  host = document.createElement('readflow-root');
+  host = document.createElement('readease-root');
   host.setAttribute('data-rf-ui', '');
   host.style.cssText = 'all:initial;position:fixed;inset:0;width:0;height:0;z-index:2147483646;pointer-events:none;';
   root = host.attachShadow({ mode: __RF_DEV__ ? 'open' : 'closed' });

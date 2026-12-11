@@ -234,7 +234,7 @@ function showBar() {
   const btn = (label, text, onclick, cls = 'rf-icon-btn') => h('button', { class: cls, type: 'button', 'aria-label': label, title: label, onclick, text });
   bar = h(
     'div',
-    { class: 'rf-bar', role: 'toolbar', 'aria-label': 'READFLOW read aloud' },
+    { class: 'rf-bar', role: 'toolbar', 'aria-label': 'ReadEase read aloud' },
     h('span', { class: 'rf-logo', 'aria-hidden': 'true', text: 'R' }),
     btn('Previous sentence', '⏮', () => skip(-1)),
     btn('Pause', '⏸', () => togglePause()),

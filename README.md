@@ -1,4 +1,4 @@
-# READFLOW
+# ReadEase
 
 An AI-powered reading and accessibility companion for Chrome (Manifest V3), for people with ADHD, ADD, dyslexia, low vision, reading fatigue, and for English learners. It changes how any web page looks and reads, follows you from page to page, and adds an optional AI assistant that explains, simplifies or translates text you select.
 
@@ -32,7 +32,7 @@ The AI assistant appears as a small button when you select text: Explain, Simpli
 ## Install and build
 
 ```bash
-cd readflow
+cd readease
 ```
 
 ```bash
@@ -47,7 +47,7 @@ Then load it in Chrome:
 
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode** (top right).
-3. Click **Load unpacked** and choose the `readflow/dist` folder.
+3. Click **Load unpacked** and choose the `readease/dist` folder.
 4. The onboarding page opens. Choose your profiles, or skip.
 
 While developing, `npm run dev` rebuilds on every change; press the reload icon on the extension card afterwards (and reload open tabs).
@@ -57,7 +57,7 @@ While developing, `npm run dev` rebuilds on every change; press the reload icon 
 The extension never holds an API key. AI requests go to a small Node server that you run yourself, by default on `http://localhost:8787`.
 
 ```bash
-cd readflow/server && npm install
+cd readease/server && npm install
 ```
 
 ```bash
@@ -75,13 +75,13 @@ Server settings (environment variables):
 | Variable | Default | Meaning |
 |---|---|---|
 | `PORT` / `HOST` | `8787` / `127.0.0.1` | Where the server listens |
-| `READFLOW_AI_PROVIDER` | `anthropic` | Provider module in `server/src/providers/` |
-| `READFLOW_MODEL` | `claude-opus-5-5` | Model id |
-| `READFLOW_EFFORT` | `low` | `low`, `medium`, `high`, `xhigh` or `max` |
-| `READFLOW_ALLOWED_EXTENSION_IDS` | (any) | Comma-separated extension ids allowed to call the server |
-| `READFLOW_RATE_LIMIT` | `30` | Requests per minute per client |
+| `ReadEase_AI_PROVIDER` | `anthropic` | Provider module in `server/src/providers/` |
+| `ReadEase_MODEL` | `claude-opus-5-5` | Model id |
+| `ReadEase_EFFORT` | `low` | `low`, `medium`, `high`, `xhigh` or `max` |
+| `ReadEase_ALLOWED_EXTENSION_IDS` | (any) | Comma-separated extension ids allowed to call the server |
+| `ReadEase_RATE_LIMIT` | `30` | Requests per minute per client |
 
-In READFLOW go to **Settings → AI Assistant**, check the backend URL, press **Test connection**, and give consent. A remote backend must use HTTPS; Chrome asks for permission for that host when you save it.
+In ReadEase go to **Settings → AI Assistant**, check the backend URL, press **Test connection**, and give consent. A remote backend must use HTTPS; Chrome asks for permission for that host when you save it.
 
 ## Production build and packaging
 
@@ -89,7 +89,7 @@ In READFLOW go to **Settings → AI Assistant**, check the backend URL, press **
 npm run build && npm run package
 ```
 
-This writes `dist/` and `readflow-<version>.zip`, ready to upload to the Chrome Web Store. Production builds use a closed shadow root and no source maps.
+This writes `dist/` and `readease-<version>.zip`, ready to upload to the Chrome Web Store. Production builds use a closed shadow root and no source maps.
 
 ## Tests
 
@@ -107,7 +107,7 @@ npm run test:e2e
 
 | Keys | Action |
 |---|---|
-| Alt+Shift+R | Turn READFLOW on or off |
+| Alt+Shift+R | Turn ReadEase on or off |
 | Alt+Shift+F | Focus ruler |
 | Alt+Shift+S | Read aloud / pause |
 | Alt+Shift+A | AI assistant |
@@ -118,14 +118,14 @@ npm run test:e2e
 | Alt+Shift+X | Stop reading |
 | Alt+Shift+O | Auto-scroll |
 | Alt+↑ / Alt+↓ | Previous / next paragraph |
-| Esc | Close READFLOW panels |
+| Esc | Close ReadEase panels |
 
 The first four can be changed at `chrome://extensions/shortcuts`.
 
 ## Project layout
 
 ```
-readflow/
+readease/
   public/          manifest, icons, fonts, word list
   src/
     background/    service worker
@@ -142,4 +142,4 @@ readflow/
 
 * Chrome does not let extensions run on `chrome://` pages, the Chrome Web Store or the PDF viewer.
 * Speech voices come from the operating system; quality and languages vary.
-* Pages that rebuild their whole DOM continuously may briefly show their original styling before READFLOW re-applies.
+* Pages that rebuild their whole DOM continuously may briefly show their original styling before ReadEase re-applies.

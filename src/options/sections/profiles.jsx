@@ -72,7 +72,7 @@ export function DyslexiaSection() {
         </Card>
         <Card>
           <h3 className="font-bold mb-1">AI help with hard text</h3>
-          <p className="text-muted text-[0.9rem] leading-relaxed">Select any text and press <strong>Ask READFLOW</strong> to simplify it, explain difficult sentences or words, break a paragraph into short sentences, get relatable examples, bullet points or a diagram. In reader view, long paragraphs get a <strong>Simplify</strong> button that shows a simpler version under the original.</p>
+          <p className="text-muted text-[0.9rem] leading-relaxed">Select any text and press <strong>Ask ReadEase</strong> to simplify it, explain difficult sentences or words, break a paragraph into short sentences, get relatable examples, bullet points or a diagram. In reader view, long paragraphs get a <strong>Simplify</strong> button that shows a simpler version under the original.</p>
           <p className="text-muted text-[0.9rem] mt-2">Answers are written with short sentences, simple words and clear structure while this profile is on.</p>
         </Card>
       </div>

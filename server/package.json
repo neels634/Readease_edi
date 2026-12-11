@@ -1,8 +1,8 @@
 {
-  "name": "readflow-server",
+  "name": "readease-server",
   "private": true,
   "version": "1.0.0",
-  "description": "READFLOW AI backend: keeps the AI key off the client and personalises answers per reading profile.",
+  "description": "ReadEase AI backend: keeps the AI key off the client and personalises answers per reading profile.",
   "type": "module",
   "main": "src/index.js",
   "engines": {

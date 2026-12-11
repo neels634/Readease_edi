@@ -1,6 +1,6 @@
-# READFLOW — Architecture and Technical Plan
+# ReadEase — Architecture and Technical Plan
 
-READFLOW is a Manifest V3 Chrome extension written in **plain JavaScript (ES modules) and JSX**. There is no TypeScript anywhere in the project.
+ReadEase is a Manifest V3 Chrome extension written in **plain JavaScript (ES modules) and JSX**. There is no TypeScript anywhere in the project.
 
 ## 1. High-level architecture
 
@@ -26,10 +26,10 @@ READFLOW is a Manifest V3 Chrome extension written in **plain JavaScript (ES mod
 │   ├─ install → onboarding, context menus, commands     │ │
 │   ├─ timers (chrome.alarms): focus/break reminders ────┘ │
 │   ├─ page zoom (chrome.tabs.setZoom)                     │
-│   └─ AI relay → READFLOW backend (only on user action)   │
+│   └─ AI relay → ReadEase backend (only on user action)   │
 └───────────────────────────│─────────────────────────────┘
                             ▼ HTTPS (selected text only)
-              READFLOW backend (Node, server/)
+              ReadEase backend (Node, server/)
                ├─ prompt builder (profile-personalised)
                ├─ provider abstraction (providers/*.js)
                └─ Anthropic provider (API key in env only)
@@ -58,7 +58,7 @@ READFLOW is a Manifest V3 Chrome extension written in **plain JavaScript (ES mod
 ## 2. Folder structure
 
 ```
-readflow/
+readease/
 ├── public/
 │   ├── manifest.json            MV3 manifest
 │   ├── icons/                   16/32/48/128 PNG icons
@@ -122,10 +122,10 @@ Several profiles can be active together. `effective.js` resolves them:
 | Permission | Why |
 |---|---|
 | `storage` | Preferences |
-| `contextMenus` | "Read aloud", "Ask READFLOW", "Describe image" |
+| `contextMenus` | "Read aloud", "Ask ReadEase", "Describe image" |
 | `sidePanel` | AI assistant panel |
 | `alarms` | Focus timer and break reminders |
-| `notifications` | Break reminders when no READFLOW page is in front |
+| `notifications` | Break reminders when no ReadEase page is in front |
 | `tts` | Read-aloud started from the popup, a shortcut or a menu, where the page itself is not allowed to speak |
 | `content_scripts` on `<all_urls>` | Settings must apply automatically to every page the user reads |
 | host `http://localhost:8787/*` | Default local AI backend |
