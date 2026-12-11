@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Learning app</title><style>body{font:16px sans-serif;margin:20px}</style></head>
+<body><div id="app"><p>Loading lesson…</p></div><button id="more">Load more</button>
+<script>
+const para = n => `<p class="late">Lesson paragraph ${n}: Gravity is the force that pulls objects toward each other. The more mass an object has, the stronger its pull, which is why planets orbit the much heavier Sun.</p>`;
+setTimeout(()=>{document.getElementById('app').innerHTML='<main><article><h1>Gravity</h1>'+para(1)+para(2)+para(3)+'</article></main>';},800);
+document.getElementById('more').onclick=()=>document.querySelector('article').insertAdjacentHTML('beforeend',para(4));
+</script></body></html>

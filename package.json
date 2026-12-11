@@ -1,0 +1,34 @@
+{
+  "name": "readflow",
+  "private": true,
+  "version": "1.0.0",
+  "description": "READFLOW: AI-powered web accessibility and reading companion (Chrome Extension, Manifest V3)",
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/assets.js",
+    "build:ui": "vite build --config vite.config.js",
+    "build:content": "vite build --config vite.content.config.js",
+    "build:background": "vite build --config vite.background.config.js",
+    "build": "npm run assets && npm run build:ui && npm run build:content && npm run build:background && node scripts/finalize.js",
+    "dev": "node scripts/watch.js",
+    "package": "npm run build && node scripts/package.js",
+    "test": "node --test \"tests/unit/**/*.test.js\" && npm --prefix server test",
+    "test:e2e": "node tests/e2e/run.js",
+    "server": "node server/src/index.js"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/lexend": "^5.3.1",
+    "@fontsource/opendyslexic": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^4.7.0",
+    "subtlex-word-frequencies": "^2.0.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^6.4.6"
+  }
+}
