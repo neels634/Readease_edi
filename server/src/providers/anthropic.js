@@ -14,8 +14,8 @@ export class ProviderError extends Error {
 
 export function createAnthropicProvider() {
   const client = new Anthropic({ maxRetries: 2, timeout: 55_000 });
-  const model = process.env.ReadEase_MODEL || 'claude-opus-5-5';
-  const effort = process.env.ReadEase_EFFORT || 'low'; // reading help is latency-sensitive
+  const model = process.env.READEASE_MODEL || 'claude-opus-5-5';
+  const effort = process.env.READEASE_EFFORT || 'low'; // reading help is latency-sensitive
 
   async function call(params) {
     let res;

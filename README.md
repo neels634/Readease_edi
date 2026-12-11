@@ -75,11 +75,11 @@ Server settings (environment variables):
 | Variable | Default | Meaning |
 |---|---|---|
 | `PORT` / `HOST` | `8787` / `127.0.0.1` | Where the server listens |
-| `ReadEase_AI_PROVIDER` | `anthropic` | Provider module in `server/src/providers/` |
-| `ReadEase_MODEL` | `claude-opus-5-5` | Model id |
-| `ReadEase_EFFORT` | `low` | `low`, `medium`, `high`, `xhigh` or `max` |
-| `ReadEase_ALLOWED_EXTENSION_IDS` | (any) | Comma-separated extension ids allowed to call the server |
-| `ReadEase_RATE_LIMIT` | `30` | Requests per minute per client |
+| `READEASE_AI_PROVIDER` | `anthropic` | Provider module in `server/src/providers/` |
+| `READEASE_MODEL` | `claude-opus-5-5` | Model id |
+| `READEASE_EFFORT` | `low` | `low`, `medium`, `high`, `xhigh` or `max` |
+| `READEASE_ALLOWED_EXTENSION_IDS` | (any) | Comma-separated extension ids allowed to call the server |
+| `READEASE_RATE_LIMIT` | `30` | Requests per minute per client |
 
 In ReadEase go to **Settings → AI Assistant**, check the backend URL, press **Test connection**, and give consent. A remote backend must use HTTPS; Chrome asks for permission for that host when you save it.
 
