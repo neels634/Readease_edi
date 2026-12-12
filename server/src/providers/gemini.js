@@ -10,7 +10,7 @@ const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 export function createGeminiProvider() {
   const key = process.env.GEMINI_API_KEY;
-  const model = process.env.READEASE_MODEL || 'gemini-2.5-flash';
+  const model = process.env.READEASE_MODEL || 'gemini-flash-latest';
 
   async function call({ system, contents, maxTokens, json }) {
     if (!key) throw new ProviderError('The AI server has no GEMINI_API_KEY. Add it to server/.env and restart.', 503);
@@ -34,7 +34,7 @@ export function createGeminiProvider() {
       if (res.status === 400 && /api key/i.test(data?.error?.message || '')) throw new ProviderError('The Gemini API key is not valid.', 503);
       if (res.status === 401 || res.status === 403) throw new ProviderError('The Gemini API key is not valid or not allowed to use this model.', 503);
       if (res.status === 429) throw new ProviderError('The AI service is busy. Please try again in a moment.', 429);
-      if (res.status === 404) throw new ProviderError(`The Gemini model "${model}" was not found. Set READEASE_MODEL in server/.env.`, 502);
+      if (res.status === 404) throw new ProviderError(`The Gemini model "${model}" is not available to this key (${(data?.error?.message || 'not found').slice(0, 160)}). Set READEASE_MODEL in server/.env.`, 502);
       if (res.status === 400) throw new ProviderError('The AI service could not process this text.', 400);
       throw new ProviderError(`AI provider error (${res.status}).`, 502);
     }

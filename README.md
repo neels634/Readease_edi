@@ -79,7 +79,7 @@ Server settings (environment variables, or lines in `server/.env`):
 | `PORT` / `HOST` | `8787` / `127.0.0.1` | Where the server listens |
 | `READEASE_AI_PROVIDER` | `anthropic` | `anthropic` (Claude) or `gemini` |
 | `GEMINI_API_KEY` | (none) | Google Gemini API key; if set and no `ANTHROPIC_API_KEY` is set, Gemini is used |
-| `READEASE_MODEL` | `claude-opus-5-5` / `gemini-2.5-flash` | Model id |
+| `READEASE_MODEL` | `claude-opus-5-5` / `gemini-flash-latest` | Model id |
 | `READEASE_EFFORT` | `low` | `low`, `medium`, `high`, `xhigh` or `max` |
 | `READEASE_ALLOWED_EXTENSION_IDS` | (any) | Comma-separated extension ids allowed to call the server |
 | `READEASE_RATE_LIMIT` | `30` | Requests per minute per client |

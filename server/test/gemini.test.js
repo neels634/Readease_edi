@@ -19,7 +19,7 @@ test('gemini maps messages, roles and system prompt', async () => {
     const out = await p.generate({ system: 'SYS', messages: [{ role: 'user', content: 'hi' }, { role: 'assistant', content: 'a' }, { role: 'user', content: 'more' }] });
     assert.equal(out.text, 'Simple answer.');
   });
-  assert.match(sent.url, /models\/gemini-2\.5-flash:generateContent$/);
+  assert.match(sent.url, /models\/gemini-flash-latest:generateContent$/);
   assert.equal(sent.init.headers['x-goog-api-key'], 'test-key');
   assert.equal(sent.body.systemInstruction.parts[0].text, 'SYS');
   assert.deepEqual(sent.body.contents.map((c) => c.role), ['user', 'model', 'user']);

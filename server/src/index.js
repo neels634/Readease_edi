@@ -4,7 +4,7 @@
  * Environment:
  *   PORT (8787) · HOST (127.0.0.1) · READEASE_AI_PROVIDER (anthropic | gemini)
  *   GEMINI_API_KEY (selects Gemini when no ANTHROPIC_API_KEY is set)
- *   READEASE_MODEL (claude-opus-5-5 / gemini-2.5-flash) · READEASE_EFFORT (low, Claude only)
+ *   READEASE_MODEL (claude-opus-5-5 / gemini-flash-latest) · READEASE_EFFORT (low, Claude only)
  * Values can also be put in server/.env (KEY=value per line; never committed).
  *   READEASE_ALLOWED_EXTENSION_IDS (comma-separated; empty = any extension)
  *   READEASE_RATE_LIMIT (requests per minute per IP, 30)
