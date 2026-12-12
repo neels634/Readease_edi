@@ -12,6 +12,8 @@ export class ProviderError extends Error {
   }
 }
 
+export const NO_CREDENTIALS = 'The AI server has no Claude credentials. Put ANTHROPIC_API_KEY=... in server/.env (or run `ant auth login`) and restart the server.';
+
 export function createAnthropicProvider() {
   const client = new Anthropic({ maxRetries: 2, timeout: 55_000 });
   const model = process.env.READEASE_MODEL || 'claude-opus-5-5';
@@ -35,6 +37,8 @@ export function createAnthropicProvider() {
       if (err instanceof Anthropic.BadRequestError) throw new ProviderError('The AI service could not process this text.', 400);
       if (err instanceof Anthropic.APIConnectionError) throw new ProviderError('The AI server could not reach the AI provider.', 502);
       if (err instanceof Anthropic.APIError) throw new ProviderError(`AI provider error (${err.status ?? 'unknown'}).`, 502);
+      // No key or sign-in at all: the SDK throws a plain Error before any request is sent.
+      if (/authentication method/i.test(err?.message || '')) throw new ProviderError(NO_CREDENTIALS, 503);
       throw err;
     }
     if (res.stop_reason === 'refusal') throw new ProviderError('The AI declined to answer this text.', 422);
