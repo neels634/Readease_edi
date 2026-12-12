@@ -4,3 +4,5 @@ dist/
 .e2e-profile/
 tests/e2e/screenshots/
 server/node_modules/
+.env
+server/.env

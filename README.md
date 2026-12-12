@@ -70,13 +70,16 @@ npm start
 
 The server uses Claude (`claude-opus-5-5`) through the official Anthropic SDK. It turns on server-side refusal fallbacks (`fallbacks: "default"`), so if the model declines a request it is retried on a fallback model automatically. Answers use `effort: "low"` by default, which keeps short reading-help answers fast.
 
-Server settings (environment variables):
+To use Google Gemini instead of Claude, copy `server/.env.example` to `server/.env` and put your key after `GEMINI_API_KEY=`. The `.env` file is ignored by git, so the key is never committed.
+
+Server settings (environment variables, or lines in `server/.env`):
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `PORT` / `HOST` | `8787` / `127.0.0.1` | Where the server listens |
-| `READEASE_AI_PROVIDER` | `anthropic` | Provider module in `server/src/providers/` |
-| `READEASE_MODEL` | `claude-opus-5-5` | Model id |
+| `READEASE_AI_PROVIDER` | `anthropic` | `anthropic` (Claude) or `gemini` |
+| `GEMINI_API_KEY` | (none) | Google Gemini API key; if set and no `ANTHROPIC_API_KEY` is set, Gemini is used |
+| `READEASE_MODEL` | `claude-opus-5-5` / `gemini-2.5-flash` | Model id |
 | `READEASE_EFFORT` | `low` | `low`, `medium`, `high`, `xhigh` or `max` |
 | `READEASE_ALLOWED_EXTENSION_IDS` | (any) | Comma-separated extension ids allowed to call the server |
 | `READEASE_RATE_LIMIT` | `30` | Requests per minute per client |
