@@ -14,7 +14,7 @@
     "package": "npm run build && node scripts/package.js",
     "test": "node --test \"tests/unit/**/*.test.js\" && npm --prefix server test",
     "test:e2e": "node tests/e2e/run.js",
-    "server": "node server/src/index.js"
+    "server": "npm --prefix server install --no-audit --no-fund && npm --prefix server start"
   },
   "dependencies": {
     "react": "^18.3.1",
